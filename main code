@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portfolio Profissional</title>
+    <style>
+        /* Reset e base */
+        body, ul, li, h1, h2, p {
+            margin: 0; padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+        }
+        body {
+            background: #f9f9f9;
+            line-height: 1.6;
+        }
+        header {
+            background-color: #222;
+            color: #fff;
+            padding: 1rem 2rem;
+            text-align: center;
+        }
+        header h1 {
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+        nav {
+            margin: 1rem 0;
+            text-align: center;
+        }
+        nav ul {
+            list-style: none;
+            display: inline-flex;
+            gap: 2rem;
+            padding: 0;
+        }
+        nav a {
+            text-decoration: none;
+            color: #222;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        nav a:hover, nav a.active {
+            background-color: #222;
+            color: #fff;
+        }
+        main {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        section {
+            display: none;
+        }
+        section.active {
+            display: block;
+        }
+        h2 {
+            margin-bottom: 1rem;
+            font-weight: 400;
+        }
+        .work-item {
+            background: #fff;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .work-item video, .work-item img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+            margin-bottom: 0.5rem;
+        }
+        .work-description {
+            font-size: 1rem;
+            color: #555;
+        }
+        footer {
+            text-align: center;
+            padding: 1rem;
+            background: #222;
+            color: white;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+        }
+        @media (max-width: 600px) {
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Portfólio Profissional</h1>
+</header>
+
+<nav>
+    <ul>
+        <li><a href="#" class="tab-link active" data-tab="recentes">Trabalhos Recentes</a></li>
+        <li><a href="#" class="tab-link" data-tab="antigos">Trabalhos Antigos</a></li>
+        <li><a href="#" class="tab-link" data-tab="sobre">Sobre</a></li>
+    </ul>
+</nav>
+
+<main>
+    <section id="recentes" class="active">
+        <h2>Trabalhos Recentes</h2>
+        <div class="work-item">
+            <video controls>
+                <source src="video-exemplo.mp4" type="video/mp4">
+                Seu navegador não suporta vídeo.
+            </video>
+            <p class="work-description">Vídeo recente sobre campanha publicitária.</p>
+        </div>
+        <div class="work-item">
+            <img src="foto-recente.jpg" alt="Foto recente" />
+            <p class="work-description">Fotografia de natureza feita em 2025.</p>
+        </div>
+        <div class="work-item">
+            <p class="work-description"><strong>Texto:</strong> Artigo sobre tendências em design visual em 2025.</p>
+        </div>
+    </section>
+
+    <section id="antigos">
+        <h2>Trabalhos Antigos</h2>
+        <div class="work-item">
+            <video controls>
+                <source src="video-antigo.mp4" type="video/mp4">
+                Seu navegador não suporta vídeo.
+            </video>
+            <p class="work-description">Vídeo de projeto de 2023.</p>
+        </div>
+        <div class="work-item">
+            <img src="foto-antiga.jpg" alt="Foto antiga" />
+            <p class="work-description">Fotografia de evento de 2023.</p>
+        </div>
+        <div class="work-item">
+            <p class="work-description"><strong>Texto:</strong> Ensaio sobre a evolução da fotografia.</p>
+        </div>
+    </section>
+
+    <section id="sobre">
+        <h2>Sobre Mim</h2>
+        <p>Profissional de vídeo, fotografia e escrita com mais de 5 anos de experiência. Apaixonado por criar conteúdos que combinam técnica e criatividade, sempre buscando a elegância e a qualidade.</p>
+        <p>Entre em contato: seuemail@example.com</p>
+    </section>
+</main>
+
+<script>
+    const tabs = document.querySelectorAll('.tab-link');
+    const sections = document.querySelectorAll('main section');
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', (e) => {
+            e.preventDefault();
+            // Remove active class de todos os tabs e sections
+            tabs.forEach(t => t.classList.remove('active'));
+            sections.forEach(s => s.classList.remove('active'));
+
+            // Adiciona active no tab clicado e na section correspondente
+            tab.classList.add('active');
+            document.getElementById(tab.dataset.tab).classList.add('active');
+        });
+    });
+</script>
+
+<footer>
+    &copy; 2025 Seu Nome. Todos os direitos reservados.
+</footer>
+
+</body>
+</html>
